@@ -1,0 +1,28 @@
+const Imagekit=require("imagekit");
+const { default: mongoose } = require("mongoose");
+
+var imagekit= new Imagekit({
+    publicKey:process.env.IMAGE_KIT_PUBLIC_KEY,
+    privateKey:process.env.IMAGE_KIT_PRIVATE_KEY,
+    urlEndpoint:process.env.IMAGE_KIT_URL_ENDPOINT
+})
+
+function uploadFile(file){
+    return new Promise((resolve,reject)=>{
+        imagekit.upload({
+            file:file.buffer,
+            fileName:new mongoose.Types.ObjectId().toString(),
+            folder:"my-audio"
+        },(error,result)=>{
+            if(error){
+                reject(error)
+            }
+            else{
+                resolve(result)
+            }
+        }
+        )
+    })
+}
+
+module.exports=uploadFile
